@@ -1,19 +1,20 @@
-version: "3.9"
 
+
+networks:
+  mynetwork:
+    driver: bridge
 services:
   devopsdb:
     image: shaikmustafa/flm-oct:db
     ports:
       - "3306:3306"
-    deploy:
-      replicas: 1
     networks:
       - mynetwork
 
   application:
     image: shaikmustafa/flm-oct:javaapp
     ports:
-      - "1111:8080"
+      - "1111-1113:8080"
     deploy:
       replicas: 3
     depends_on:
